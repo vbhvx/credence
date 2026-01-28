@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "echo",
+      "prefix": "/api/echo",
+      "upstream": "${ECHO_URL}",
+      "stripPrefix": true,
+      "auth": "any",
+      "scopes": ["echo:read"],
+      "minRole": "viewer",
+      "timeoutMs": 5000
+    },
+    {
+      "id": "credence",
+      "prefix": "/",
+      "upstream": "${CREDENCE_URL}",
+      "auth": "none",
+      "timeoutMs": 10000
+    }
+  ]
+}

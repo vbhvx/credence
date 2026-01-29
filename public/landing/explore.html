@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore | Credence</title>
+<meta name="description" content="What Credence and Portico include.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>Credence</a>
+  <nav aria-label="Main"><a href="explore.html" aria-current="page">Explore</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="docs.html">Docs</a></nav>
+  <span class="acts"><a href="/console/">Log in</a><a class="btn btn--primary" href="/console/?mode=signup">Sign up</a></span>
+</div></header>
+<main class="wrap">
+<h1>Explore</h1><p class="lead">The modules of the identity service and its gateway, and what each one does.</p>
+<h2>Credence: identity</h2><div class="cards"><article class="card"><h3>Sign-in</h3><p>Argon2id password hashing, one throttle per IP and per account, the same answer for unknown and wrong passwords.</p></article><article class="card"><h3>Sessions and tokens</h3><p>Five-minute ES256 JWTs, rotating refresh tokens, reuse of a spent token revokes the whole session.</p></article><article class="card"><h3>Email verification</h3><p>A one-time emailed link marks the address verified. The dev mailer logs it; nothing is sent.</p></article><article class="card"><h3>Password reset</h3><p>A one-hour link, then a new password and every session signed out.</p></article><article class="card"><h3>Two-factor</h3><p>Authenticator app codes (RFC 6238) and ten single-use recovery codes.</p></article><article class="card"><h3>API keys and roles</h3><p>Scoped keys per organization and five roles from owner to guest.</p></article><article class="card"><h3>Audit log</h3><p>A hash chain per organization and per user, verified on request.</p></article></div>
+<h2>Portico: gateway</h2><div class="cards"><article class="card"><h3>Routing</h3><p>A route table maps prefixes to upstreams with a per-route auth mode.</p></article><article class="card"><h3>Rate limits</h3><p>Token buckets kept in Postgres, shared by every replica.</p></article><article class="card"><h3>Quotas</h3><p>Daily request quotas per plan, with an override per organization.</p></article></div>
+<section class="cta"><h2>Try it in the console</h2><p>Sign up for a demo organization, or log in. Demo data only; this service is never deployed.</p>
+<p><a class="btn btn--primary" href="/console/?mode=signup">Sign up</a> <a class="btn" href="/console/">Log in</a></p></section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Credence, a portfolio project</span>
+<span><a href="explore.html" aria-current="page">Explore</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="docs.html">Docs</a></span></div></footer>
+</body>
+</html>

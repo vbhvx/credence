@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs | Credence</title>
+<meta name="description" content="Quick start, configuration, authentication, API reference, deployment and testing.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>Credence</a>
+  <nav aria-label="Main"><a href="explore.html">Explore</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="docs.html" aria-current="page">Docs</a></nav>
+  <span class="acts"><a href="/console/">Log in</a><a class="btn btn--primary" href="/console/?mode=signup">Sign up</a></span>
+</div></header>
+<main class="wrap">
+<h1>Documentation</h1>
+<nav class="toc" aria-label="On this page"><a href="#quick-start">Quick start</a><a href="#configuration">Configuration</a><a href="#authentication">Authentication</a><a href="#api">API reference</a><a href="#deployment">Deployment</a><a href="#testing">Testing</a></nav>
+<h2 id="quick-start">Quick start</h2><pre>npm install
+npm run pg:up      # throwaway local Postgres 16
+npm run dev        # Credence, Portico and an echo upstream, with demo data</pre><p>Open <a href="/console/">/console/</a> and sign up. Verification and reset mails appear in the server log (the dev mailer).</p>
+<h2 id="configuration">Configuration</h2><p>Environment variables: <code>DATABASE_URL</code>, <code>CREDENCE_KEK</code> (32 bytes of hex, seals signing keys and TOTP secrets), <code>CREDENCE_ISSUER</code>, <code>PUBLIC_URL</code> (base of emailed links), <code>ACCESS_TTL_SECONDS</code>, <code>REFRESH_TTL_DAYS</code>, <code>SESSION_TTL_DAYS</code>, <code>COOKIE_SECURE</code>, <code>GATEWAY_SIGNING_SECRET</code>.</p>
+<h2 id="authentication">Authentication</h2><p>Sign in with email and password. If two-factor is on, the response is <code>{"mfaRequired": true, "mfaToken": "..."}</code> and you finish with an authenticator code or a recovery code. The result is a five-minute access JWT and a rotating refresh token (an HttpOnly cookie in the console). Programs use scoped API keys.</p>
+<h2 id="api">API reference</h2><table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>POST /v1/auth/signup</code></td><td>Create account and personal organization; sends a verification mail</td></tr>
+<tr><td><code>POST /v1/auth/login</code></td><td>Password step; may return <code>mfaRequired</code></td></tr>
+<tr><td><code>POST /v1/auth/login/mfa</code></td><td>Second step: TOTP or recovery code</td></tr>
+<tr><td><code>POST /v1/auth/refresh</code>, <code>logout</code>, <code>logout-all</code></td><td>Rotate or end sessions</td></tr>
+<tr><td><code>POST /v1/auth/verify-email</code>, <code>/resend</code></td><td>Confirm or resend the verification link</td></tr>
+<tr><td><code>POST /v1/auth/password/forgot</code>, <code>/reset</code></td><td>Request a reset link, set a new password</td></tr>
+<tr><td><code>GET /v1/me</code>, <code>/v1/sessions</code>, <code>/v1/me/audit</code></td><td>Profile, sessions, your audit chain</td></tr>
+<tr><td><code>GET /v1/me/mfa</code>, <code>POST /v1/me/mfa/setup|enable|disable|recovery-codes</code></td><td>Manage two-factor</td></tr>
+<tr><td><code>/v1/orgs/...</code></td><td>Members, API keys, usage, audit</td></tr>
+<tr><td><code>GET /.well-known/jwks.json</code></td><td>Public signing keys</td></tr></tbody></table>
+<h2 id="deployment">Deployment</h2><p>There is no deployment: the project is never deployed. Migrations run as a release step with <code>npm run migrate</code> (owner and admin database URLs), not at startup.</p>
+<h2 id="testing">Testing</h2><pre>npm run pg:up   # prints the CREDENCE_TEST_PG* variables to export
+npm test</pre><p>The suite runs against a real Postgres with the real, non-superuser database roles.</p>
+<section class="cta"><h2>Try it in the console</h2><p>Sign up for a demo organization, or log in. Demo data only; this service is never deployed.</p>
+<p><a class="btn btn--primary" href="/console/?mode=signup">Sign up</a> <a class="btn" href="/console/">Log in</a></p></section>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Credence, a portfolio project</span>
+<span><a href="explore.html">Explore</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="docs.html" aria-current="page">Docs</a></span></div></footer>
+</body>
+</html>

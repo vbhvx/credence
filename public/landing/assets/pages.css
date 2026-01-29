@@ -1,0 +1,48 @@
+/* Public pages (Explore, Pricing, About, Contact, Docs). Same palette and fonts as the landing page and console. */
+:root { --bg:#dfdedb; --surface:#d3d2ce; --paper:#e9e8e5; --ink:#26251e; --muted:#5a5850; --accent:#2456d6; --line:#bdbcb6;
+  --display:"Funnel Display",system-ui,sans-serif; --text:"Funnel Sans",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,Menlo,monospace; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.6 var(--text); }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+a { color:var(--accent); }
+.top { border-bottom:1px solid var(--line); }
+.bar { display:flex; align-items:center; gap:24px; min-height:64px; flex-wrap:wrap; }
+.logo { display:inline-flex; align-items:center; gap:10px; font:500 20px/1 var(--display); letter-spacing:-.02em; color:var(--ink); text-decoration:none; }
+.mark { width:18px; height:18px; background:radial-gradient(circle at 25% 25%,var(--ink) 3px,transparent 3.5px),radial-gradient(circle at 75% 25%,var(--accent) 3px,transparent 3.5px),radial-gradient(circle at 25% 75%,var(--accent) 3px,transparent 3.5px),radial-gradient(circle at 75% 75%,var(--ink) 3px,transparent 3.5px); }
+.top nav { display:flex; gap:20px; flex:1; flex-wrap:wrap; }
+.top nav a, .foot a { color:var(--muted); text-decoration:none; }
+.top nav a:hover, .foot a:hover, .top nav a[aria-current] { color:var(--ink); }
+.acts { display:flex; align-items:center; gap:16px; }
+.acts > a:not(.btn) { color:var(--ink); text-decoration:none; }
+.btn { display:inline-block; border:1px solid var(--ink); color:var(--ink); background:transparent; padding:9px 18px; border-radius:2px; text-decoration:none; font:500 15px/1.2 var(--text); cursor:pointer; }
+.btn:hover { background:var(--surface); }
+.btn--primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn--primary:hover { background:#1c47b5; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+h1,h2,h3 { font-family:var(--display); font-weight:500; letter-spacing:-.03em; line-height:1.15; margin:0; }
+h1 { font-size:clamp(34px,5vw,52px); margin-top:56px; }
+h2 { font-size:26px; margin-top:48px; margin-bottom:16px; }
+h3 { font-size:19px; }
+.lead { font-size:19px; color:var(--ink); max-width:62ch; margin:16px 0 0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:20px; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:20px; }
+.card p { margin:8px 0 0; color:var(--muted); }
+.card.hot { border-color:var(--accent); box-shadow:inset 0 3px 0 var(--accent); }
+.big { font:500 32px/1.1 var(--display) !important; color:var(--ink) !important; letter-spacing:-.03em; }
+.big small { font:400 14px var(--text); color:var(--muted); letter-spacing:0; }
+.note { color:var(--muted); margin-top:20px; }
+.toc { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:20px; }
+pre { background:var(--ink); color:var(--bg); padding:16px; border-radius:4px; overflow-x:auto; font:400 14px/1.6 var(--mono); }
+code { font:400 13.5px var(--mono); background:rgb(38 37 30 / .08); padding:1px 5px; border-radius:3px; }
+pre code { background:none; padding:0; }
+table { width:100%; border-collapse:collapse; font-size:15px; display:block; overflow-x:auto; }
+th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+.mail { display:grid; gap:14px; max-width:520px; margin-top:24px; }
+.mail label { display:grid; gap:6px; font-weight:500; }
+.mail input,.mail textarea { font:inherit; padding:10px; border:1px solid var(--line); border-radius:2px; background:var(--paper); }
+.cta { margin:72px 0 0; padding:32px; background:var(--ink); color:var(--bg); border-radius:4px; }
+.cta p { color:#9e9d99; } .cta .btn { border-color:var(--bg); color:var(--bg); } .cta .btn--primary { background:var(--bg); color:var(--ink); }
+.foot { margin-top:72px; border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:14px; }
+.foot .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.foot span:last-child { display:flex; gap:16px; flex-wrap:wrap; }
+@media (max-width:640px) { .wrap { padding:0 16px; } .acts { width:100%; } }

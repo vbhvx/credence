@@ -17,7 +17,7 @@ const Password = z.string().min(12).max(128);
 
 const Signup = z.object({ email: Email, password: Password, name: z.string().trim().min(1).max(100), useCookie: z.boolean().optional() }).strict();
 const Login = z.object({ email: Email, password: z.string().min(1).max(128), orgId: z.string().uuid().optional(), useCookie: z.boolean().optional() }).strict();
-const Refresh = z.object({ refreshToken: z.string().max(128).optional(), useCookie: z.boolean().optional() }).strict();
+const Refresh = z.object({ refreshToken: z.string().max(512).optional(), useCookie: z.boolean().optional() }).strict();
 const SwitchOrg = z.object({ orgId: z.string().uuid() }).strict();
 
 export const COOKIE = "credence_rt";

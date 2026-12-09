@@ -13,7 +13,8 @@ import { buildEcho } from "../../src/upstream/echo.js";
 import type { FastifyInstance } from "fastify";
 import { ADMIN_URL, APP_URL, OWNER_URL, PORTICO_URL } from "./env.js";
 
-export const KEK = crypto.randomBytes(32);
+// Fixed per test database: signing keys persist across test files, so every file must share the KEK.
+export const KEK = crypto.createHash("sha256").update("credence-test-kek").digest();
 export const GATEWAY_SECRET = crypto.randomBytes(32).toString("hex");
 
 export function credenceConfig(over: Partial<CredenceConfig> = {}): CredenceConfig {

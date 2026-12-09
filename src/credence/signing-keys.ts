@@ -59,8 +59,15 @@ export class SigningKeys {
 
   /** Creates the first key if none is active. Safe to race: the partial unique index arbitrates. */
   async ensureActive(): Promise<void> {
-    const { rows } = await this.pool.query(`SELECT 1 FROM credence.signing_keys WHERE status = 'active'`);
-    if (rows.length) return;
+    const { rows } = await this.pool.query<Row>(`SELECT * FROM credence.signing_keys WHERE status = 'active'`);
+    if (rows[0]) {
+      try {
+        open(this.kek, rows[0].private_jwk_enc);
+      } catch {
+        throw new Error("CREDENCE_KEK cannot decrypt the active signing key (wrong KEK?). Refusing to start.");
+      }
+      return;
+    }
     try {
       await this.newKeyRow(this.pool, "active");
     } catch (err) {

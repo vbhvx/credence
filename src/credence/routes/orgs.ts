@@ -6,7 +6,7 @@ import { withContext } from "../../shared/db.js";
 import { AppError, conflict, forbidden, notFound } from "../../shared/errors.js";
 import { appendAudit, AUDIT_VERIFY_COLUMNS, verifyChain, type AuditVerifyRow } from "../audit.js";
 import { authenticate, clientIp, orgRole, requireOrgPermission, type Ctx } from "../context.js";
-import { canGrant, canModifyMember, permissionsOf, ROLES } from "../rbac.js";
+import { canGrant, canModifyMember, isRole, permissionsOf, ROLES } from "../rbac.js";
 import { planLimits } from "../../shared/plans.js";
 
 const OrgId = z.string().uuid();
@@ -110,11 +110,15 @@ export function orgRoutes(app: FastifyInstance, ctx: Ctx): void {
 
   /** Role change or removal, with the last-owner guard (INV-7) under row locks on the owner rows. */
   async function changeMember(req: { id: unknown }, ip: string, actor: string, orgId: string, target: string, next: z.infer<typeof RoleS> | null) {
-    const myRole = await orgRole(ctx, actor, orgId);
+    await orgRole(ctx, actor, orgId); // non-members: 404 before anything else
     const self = actor === target;
     await withContext(ctx.pool, { userId: actor, orgId }, async (tx) => {
       // Lock every owner row first so two concurrent demotions cannot both see "2 owners".
       const owners = await tx.query(`SELECT user_id FROM credence.memberships WHERE org_id = $1 AND role = 'owner' FOR UPDATE`, [orgId]);
+      // Re-read the actor's own role under lock: a role read before the lock could be stale (TOCTOU).
+      const mine = await tx.query(`SELECT role FROM credence.memberships WHERE org_id = $1 AND user_id = $2 FOR SHARE`, [orgId, actor]);
+      const myRole = mine.rows[0]?.role;
+      if (!isRole(myRole)) throw notFound("Organization");
       const cur = await tx.query(`SELECT role FROM credence.memberships WHERE org_id = $1 AND user_id = $2 FOR UPDATE`, [orgId, target]);
       const current = cur.rows[0]?.role;
       if (!current) throw notFound("Member");

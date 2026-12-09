@@ -103,13 +103,13 @@ async function post(base: string, p: string, body: unknown, token?: string, extr
 async function seed(base: string, adminUrl: string) {
   const admin = new pg.Pool({ connectionString: adminUrl, max: 2 });
   try {
-    const { rowCount } = await admin.query(`SELECT 1 FROM credence.users WHERE email = 'maya@acme.example'`);
+    const { rowCount } = await admin.query(`SELECT 1 FROM credence.users WHERE email = 'ines@tallowmere.example'`);
     if (rowCount) return;
     const people = [
-      { email: "maya@acme.example", name: "Maya Okafor" },
-      { email: "jonas@acme.example", name: "Jonas Lindqvist" },
-      { email: "priya@acme.example", name: "Priya Raman" },
-      { email: "sam@acme.example", name: "Sam Whitfield" },
+      { email: "ines@tallowmere.example", name: "Ines Varga" },
+      { email: "tomasz@tallowmere.example", name: "Tomasz Wrona" },
+      { email: "adaeze@tallowmere.example", name: "Adaeze Obi" },
+      { email: "rune@tallowmere.example", name: "Rune Halvorsen" },
       { email: "ops@credence.example", name: "Platform Ops" },
     ];
     const tokens: Record<string, { access: string; orgId: string; userId: string }> = {};
@@ -118,14 +118,14 @@ async function seed(base: string, adminUrl: string) {
       tokens[p.email] = { access: r.body.accessToken, orgId: r.body.orgId, userId: r.body.user.id };
     }
     await admin.query(`UPDATE credence.users SET is_platform_admin = true WHERE email = 'ops@credence.example'`);
-    const maya = tokens["maya@acme.example"]!;
-    const org = await post(base, "/v1/orgs", { name: "Acme Payments (demo)", slug: "acme-payments" }, maya.access);
+    const ines = tokens["ines@tallowmere.example"]!;
+    const org = await post(base, "/v1/orgs", { name: "Tallowmere Payments (demo)", slug: "tallowmere-payments" }, ines.access);
     const orgId = org.body.id;
     await admin.query(`UPDATE credence.orgs SET plan = 'pro' WHERE id = $1`, [orgId]);
-    for (const [email, role] of [["jonas@acme.example", "admin"], ["priya@acme.example", "member"], ["sam@acme.example", "viewer"]]) {
-      await post(base, `/v1/orgs/${orgId}/members`, { email, role }, maya.access);
+    for (const [email, role] of [["tomasz@tallowmere.example", "admin"], ["adaeze@tallowmere.example", "member"], ["rune@tallowmere.example", "viewer"]]) {
+      await post(base, `/v1/orgs/${orgId}/members`, { email, role }, ines.access);
     }
-    const sw = await post(base, "/v1/auth/switch-org", { orgId }, maya.access);
+    const sw = await post(base, "/v1/auth/switch-org", { orgId }, ines.access);
     const at = sw.body.accessToken;
     const k1 = await post(base, `/v1/orgs/${orgId}/keys`, { name: "payments-rail (staging)", scopes: ["echo:read", "payments:write"], ratePerSec: 50, burst: 100, dailyQuota: 50000 }, at);
     const k2 = await post(base, `/v1/orgs/${orgId}/keys`, { name: "reconciliation job", scopes: ["echo:read"], ratePerSec: 2, burst: 5, expiresInDays: 30 }, at);
@@ -138,9 +138,9 @@ async function seed(base: string, adminUrl: string) {
     await fetch(`${base}/api/echo/v1/payments`, { headers: { "x-api-key": k3.body.key } }); // 401 after revoke
     await fetch(`${base}/api/echo/v1/payments`, { headers: { "x-api-key": "crd_aaaaaaaaaaaa_" + "B".repeat(43) } });
     for (let i = 0; i < 8; i++) await fetch(`${base}/api/echo/v1/me`, { headers: { authorization: `Bearer ${at}` } });
-    await post(base, "/v1/auth/login", { email: "maya@acme.example", password: "wrong password!" });
-    await post(base, "/v1/auth/login", { email: "maya@acme.example", password: DEMO_PASSWORD });
-    console.log(`seeded demo org ${orgId}; sign in as maya@acme.example / "${DEMO_PASSWORD}"`);
+    await post(base, "/v1/auth/login", { email: "ines@tallowmere.example", password: "wrong password!" });
+    await post(base, "/v1/auth/login", { email: "ines@tallowmere.example", password: DEMO_PASSWORD });
+    console.log(`seeded demo org ${orgId}; sign in as ines@tallowmere.example / "${DEMO_PASSWORD}"`);
   } finally {
     await admin.end();
   }

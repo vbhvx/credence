@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import Fastify, { LogController, type FastifyInstance } from "fastify";
@@ -20,9 +21,19 @@ export interface CredenceApp {
   close(): Promise<void>;
 }
 
-const CSP = [
+/**
+ * CSP. Scripts load from 'self' only; the landing page's few inline scripts (the kit's first-paint
+ * class toggles) are allowed by their exact SHA-256 hashes, computed from the file at startup.
+ */
+function inlineScriptHashes(htmlFile: string): string[] {
+  if (!fs.existsSync(htmlFile)) return [];
+  const html = fs.readFileSync(htmlFile, "utf8");
+  return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${crypto.createHash("sha256").update(m[1]!).digest("base64")}'`);
+}
+
+const cspFor = (extraScripts: string[]) => [
   "default-src 'self'",
-  "script-src 'self'",
+  ["script-src 'self'", ...extraScripts].join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",
@@ -47,6 +58,7 @@ export async function buildCredence(cfg: CredenceConfig, opts: { pool?: pg.Pool 
     logController: new LogController({ requestIdLogLabel: "requestId" }),
   });
   installErrorHandler(app);
+  const CSP = cspFor(inlineScriptHashes(path.join(cfg.landingDir, "index.html")));
 
   app.addHook("onSend", async (req, reply, payload) => {
     reply.header("x-request-id", String(req.id));

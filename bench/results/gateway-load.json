@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-09T08:32:35.339Z",
+  "machine": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "memGiB": 16,
+    "os": "Darwin 27.0.0",
+    "node": "v26.12.1",
+    "postgres": "16.15 (Homebrew)"
+  },
+  "setup": "All processes on one machine: load client (this process), one Node process running Credence + echo + Portico, Postgres 16 on a unix socket. Portico pool 40 connections. Keep-alive HTTP/1.1, no TLS.",
+  "results": [
+    {
+      "scenario": "upstream-direct",
+      "connections": 64,
+      "seconds": 10,
+      "requests": 634351,
+      "rps": 63432,
+      "p50ms": 0.82,
+      "p95ms": 2,
+      "p99ms": 2.77,
+      "maxms": 21.06,
+      "status": {
+        "200": 634351
+      }
+    },
+    {
+      "scenario": "gateway-key-c1",
+      "connections": 1,
+      "seconds": 10,
+      "requests": 25551,
+      "rps": 2555,
+      "p50ms": 0.34,
+      "p95ms": 0.63,
+      "p99ms": 1.35,
+      "maxms": 15.91,
+      "status": {
+        "200": 25551
+      }
+    },
+    {
+      "scenario": "gateway-key-c16",
+      "connections": 16,
+      "seconds": 10,
+      "requests": 64631,
+      "rps": 6462,
+      "p50ms": 2.06,
+      "p95ms": 4.71,
+      "p99ms": 7.33,
+      "maxms": 60.46,
+      "status": {
+        "200": 64631
+      }
+    },
+    {
+      "scenario": "gateway-key-c64",
+      "connections": 64,
+      "seconds": 10.01,
+      "requests": 52456,
+      "rps": 5239,
+      "p50ms": 10.66,
+      "p95ms": 23.08,
+      "p99ms": 32.85,
+      "maxms": 154.35,
+      "status": {
+        "200": 52456
+      }
+    },
+    {
+      "scenario": "gateway-16keys-c64",
+      "connections": 64,
+      "seconds": 10,
+      "requests": 57069,
+      "rps": 5704,
+      "p50ms": 10.15,
+      "p95ms": 20.27,
+      "p99ms": 29.28,
+      "maxms": 71.02,
+      "status": {
+        "200": 57069
+      }
+    },
+    {
+      "scenario": "gateway-jwt-c64",
+      "connections": 64,
+      "seconds": 10.01,
+      "requests": 56766,
+      "rps": 5672,
+      "p50ms": 10.72,
+      "p95ms": 16.29,
+      "p99ms": 21.54,
+      "maxms": 68.22,
+      "status": {
+        "200": 56766
+      }
+    },
+    {
+      "scenario": "rate-correctness",
+      "connections": 64,
+      "seconds": 10,
+      "requests": 143994,
+      "rps": 14396,
+      "p50ms": 4.02,
+      "p95ms": 7.54,
+      "p99ms": 15.56,
+      "maxms": 45.8,
+      "status": {
+        "200": 2096,
+        "429": 141898
+      }
+    },
+    {
+      "scenario": "quota-exact",
+      "connections": 64,
+      "seconds": 4,
+      "requests": 36694,
+      "rps": 9163,
+      "p50ms": 7.11,
+      "p95ms": 10.15,
+      "p99ms": 12.78,
+      "maxms": 30.26,
+      "status": {
+        "200": 3000,
+        "429": 33694
+      }
+    }
+  ],
+  "rateCheck": {
+    "admitted": 2096,
+    "bound": 2100,
+    "holds": true,
+    "utilisation": 0.998
+  },
+  "quotaCheck": {
+    "admitted": 3000,
+    "limit": 3000,
+    "holds": true
+  }
+}

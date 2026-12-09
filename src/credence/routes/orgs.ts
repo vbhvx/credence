@@ -194,7 +194,7 @@ export function orgRoutes(app: FastifyInstance, ctx: Ctx): void {
       const { rows } = await tx.query(
         `INSERT INTO credence.api_keys (id, org_id, prefix, secret_hash, name, scopes, created_by, expires_at, rate_per_sec, burst, daily_quota)
          VALUES ($1, $2, $3, $4, $5, $6, $7, CASE WHEN $8::int IS NULL THEN NULL ELSE now() + make_interval(days => $8::int) END,
-                 COALESCE($9, 10), COALESCE($10, 20), $11)
+                 COALESCE($9::real, 10), COALESCE($10::int, 20), $11::int)
          RETURNING id, prefix, name, scopes, created_at, expires_at, rate_per_sec, burst, daily_quota`,
         [id, orgId, prefix, sha256(secret), body.name, body.scopes, p.userId, body.expiresInDays ?? null, body.ratePerSec ?? null, body.burst ?? null, body.dailyQuota ?? null],
       );

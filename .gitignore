@@ -1,0 +1,8 @@
+node_modules/
+dist/
+web/dist/
+coverage/
+.pgdata/
+.env
+*.log
+bench/results/*.tmp

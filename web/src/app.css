@@ -31,7 +31,7 @@ button.link { background: none; border: 0; color: var(--accent); font: inherit; 
   radial-gradient(circle at 25% 25%, currentColor 3px, transparent 3.5px), radial-gradient(circle at 75% 25%, var(--accent) 3px, transparent 3.5px),
   radial-gradient(circle at 25% 75%, var(--accent) 3px, transparent 3.5px), radial-gradient(circle at 75% 75%, currentColor 3px, transparent 3.5px); }
 .org-switch { display: grid; gap: 6px; font-size: 12px; color: var(--side-muted); padding: 0 8px; }
-.org-switch select { background: #313029; color: var(--side-ink); border: 1px solid #45443c; border-radius: var(--r); height: 34px; padding: 0 8px; font: inherit; font-size: 14px; }
+.org-switch select { width: 100%; min-width: 0; text-overflow: ellipsis; background: #313029; color: var(--side-ink); border: 1px solid #45443c; border-radius: var(--r); height: 34px; padding: 0 8px; font: inherit; font-size: 14px; }
 .side nav { display: grid; gap: 2px; }
 .side nav a { color: var(--side-muted); text-decoration: none; padding: 8px 10px; border-radius: var(--r); font-weight: 500; }
 .side nav a:hover { color: var(--side-ink); background: #313029; }

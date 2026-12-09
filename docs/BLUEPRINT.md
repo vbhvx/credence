@@ -4,7 +4,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | In progress (stages 1–9 written before code; stages 10–12 filled as built) |
+| **Status** | Built locally (stages 1–9 written before code; 10–12 record what was built). Not deployed. |
 | **Archetype** | B developer platform with a console (see `App_Structure_Standard.md`) |
 | **Programme** | P6 Identity and edge: 10 Credence (this repo, first), 12 Latch (read, reused, not modified), 14 Portico (this repo), 6 Enclave (tenant model read from `7_Fellow`, not modified) |
 | **Related files** | `docs/STRUCTURE.md`, `docs/SECURITY_REVIEW.md`, `README.md`, `bench/results/`, consumer: `Ideas/Project-Blueprints/05-Mini-Payments-Rail.md` |
@@ -229,7 +229,7 @@ portico.access_log(id bigserial, ts, request_id, route_id, method, path, status,
   - Every non-`/_portico` path is matched against `config/portico.routes.json`.
   - `GET /_portico/health`
   - `GET /_portico/routes` (JWT)
-  - `GET /_portico/usage?org=` (JWT, `usage:read`)
+  - Usage is served by Credence at `GET /v1/orgs/:org/usage` (`usage:read`), which reads `portico.quota_counters` and `portico.access_log` through RLS. This changed from the planned `/_portico/usage` so that one service owns authorization for tenant reads.
 - **Gateway → upstream headers:**
   - Headers: `x-request-id`, `x-portico-ts`, `x-portico-auth` (`jwt|api_key|none`), `x-portico-org`, `x-portico-subject`, `x-portico-key-id`, `x-portico-scopes`, `x-portico-client-ip`, `x-portico-route`, `x-portico-signature: v1=<hex>`.
   - The signature is HMAC-SHA256 over those header values joined with `\n`, in a fixed order, plus method and path.
@@ -333,19 +333,49 @@ portico.access_log(id bigserial, ts, request_id, route_id, method, path, status,
 5. **Slice 5:** console UI + landing; Playwright screenshots.
 6. **Slice 6:** load test, security review, docs.
 
+Built in this order, with one commit per feature (see `git log`), except that the load test from slice 6 ran before slice 5 so that the landing page could quote measured numbers.
+
 ## 11. Test and verify
 
-Filled in as built: see the traceability table in `docs/SECURITY_REVIEW.md` §4 and `README.md` "Invariants → tests".
+106 tests in 11 files, all against Postgres 16, connected as the real roles. The traceability table (requirement → invariant → test) is `docs/SECURITY_REVIEW.md` §4.
+
+| Requirement | Invariants | Tests |
+|---|---|---|
+| FR-1 | INV-1, INV-6 | `auth.test.ts`, `timing.test.ts` |
+| FR-2, FR-4 | INV-2, INV-3, INV-4 | `refresh-rotation.test.ts`, `revocation.test.ts` |
+| FR-3, FR-8 | INV-5, INV-14 | `jwt.test.ts`, `jwks.test.ts` |
+| FR-5 | INV-7, INV-8 | `rbac.test.ts`, `rls.test.ts` |
+| FR-6 | INV-4, INV-6 | `revocation.test.ts`, `timing.test.ts`, `gateway.test.ts` |
+| FR-7 | INV-9 | `audit.test.ts` |
+| FR-9, FR-12 | INV-12 | `gateway.test.ts` |
+| FR-10 | INV-10, INV-11 | `limits.test.ts`, `bench/gateway-load.ts` |
+| FR-11 | INV-13 | `gateway.test.ts` |
+| FR-13 | n/a | Playwright screenshots in `docs/screenshots/` |
+| NFR-4 | n/a | `bench/results/gateway-load.{json,md}` |
+
+Every failure case in stage 9 has a test, and the fail-closed drill is in `gateway.test.ts`. The exceptions are the ones listed as not verified in the security review: Argon2 memory exhaustion, request smuggling and multi-replica key caches.
 
 ## 12. Deploy and observe
 
-Local only in this delivery (no deploy; the programme guardrail requires a security review before public claims). Logs, the runbook and known limits are in `README.md` and `docs/SECURITY_REVIEW.md`.
+Local only (no deploy; the programme guardrail requires the security review first).
+
+- **Logs:** structured JSON (pino) with redaction. Portico writes one `access` line per request (request id, route, org, key, decision, status, latency) and keeps a Postgres access log that drives the console's usage page.
+- **Health:** `/healthz` and `/_portico/health` both touch the database.
+- **Runbook:**
+  - rotate the signing key (console or `POST /v1/admin/signing-keys/rotate`), then retire the old key once the TTL plus skew has passed;
+  - revoke a key or session;
+  - verify an org's audit chain and record its head externally.
+- **Known limits:** `README.md` "Known limits".
+- **Next, driven by evidence:**
+  - Locate the throughput plateau first. The 16-key run did not help, so profile the single process against the org-quota row.
+  - Add a hashing semaphore.
+  - Add body signing or mTLS to upstreams.
 
 ---
 
 ## Definition of done
 - [x] Stages 1 to 9 written before code
-- [ ] Every invariant has an automated check
-- [ ] Every failure case in stage 9 has a test or a drill
-- [ ] Deployed, observable and documented (local only; not deployed by design)
-- [ ] Limits stated honestly; outreach cites only what exists
+- [x] Every invariant has an automated check
+- [x] Every failure case in stage 9 has a test or a drill (exceptions listed in SECURITY_REVIEW §3)
+- [ ] Deployed, observable and documented (observable and documented; not deployed, by design)
+- [x] Limits stated honestly; outreach cites only what exists

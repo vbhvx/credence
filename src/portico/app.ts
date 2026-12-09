@@ -18,6 +18,8 @@ import { admit, secondsUntilUtcMidnight, takeToken } from "./limiter.js";
 
 export interface PorticoApp {
   app: FastifyInstance;
+  /** The config this instance was built with (tests start a second replica from it). */
+  cfgForTests(): PorticoConfig;
   pool: pg.Pool;
   accessLog: AccessLog;
   auth: GatewayAuth;
@@ -202,6 +204,7 @@ export async function buildPortico(cfg: PorticoConfig, opts: { pool?: pg.Pool } 
 
   return {
     app,
+    cfgForTests: () => cfg,
     pool,
     accessLog,
     auth,

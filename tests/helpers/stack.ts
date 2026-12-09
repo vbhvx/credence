@@ -5,6 +5,7 @@
 import crypto from "node:crypto";
 import type { AddressInfo } from "node:net";
 import pg from "pg";
+import { Agent, fetch as ufetch } from "undici";
 import { buildCredence, type CredenceApp } from "../../src/credence/app.js";
 import { defaultThrottle, type CredenceConfig } from "../../src/credence/config.js";
 import { buildPortico, type PorticoApp } from "../../src/portico/app.js";
@@ -50,7 +51,7 @@ export function base(app: FastifyInstance): string {
 export interface Stack {
   credence: CredenceApp;
   portico: PorticoApp;
-  echo: FastifyInstance;
+  echo: ReturnType<typeof buildEcho>;
   credenceUrl: string;
   porticoUrl: string;
   echoUrl: string;
@@ -105,9 +106,16 @@ export async function startStack(opts: { credence?: Partial<CredenceConfig>; por
 export const adminPool = () => new pg.Pool({ connectionString: ADMIN_URL, max: 4 });
 export const ownerPool = () => new pg.Pool({ connectionString: OWNER_URL, max: 4 });
 
+/**
+ * Client pool for tests: up to 64 parallel connections per origin. macOS caps the listen backlog at
+ * 128 (kern.ipc.somaxconn), so 200 simultaneous connects get ECONNRESET from the kernel before the
+ * server sees them. Requests beyond 64 queue in the client; the server still sees 64 in flight.
+ */
+const agent = new Agent({ connections: 64, pipelining: 1 });
+
 export interface Json {
   status: number;
-  headers: Headers;
+  headers: { get(name: string): string | null };
   body: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
@@ -115,7 +123,7 @@ export async function call(baseUrl: string, method: string, path: string, opts: 
   const headers: Record<string, string> = { ...(opts.headers ?? {}) };
   if (opts.token) headers.authorization = `Bearer ${opts.token}`;
   if (opts.body !== undefined) headers["content-type"] = "application/json";
-  const res = await fetch(baseUrl + path, { method, headers, body: opts.body === undefined ? undefined : JSON.stringify(opts.body) });
+  const res = await ufetch(baseUrl + path, { method, headers, body: opts.body === undefined ? undefined : JSON.stringify(opts.body), dispatcher: agent });
   const text = await res.text();
   let body: unknown = text;
   try {

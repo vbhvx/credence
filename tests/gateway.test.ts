@@ -227,6 +227,35 @@ describe("failure handling", () => {
   });
 });
 
+describe("edge hardening", () => {
+  it("dot segments are resolved before routing: they cannot reach an authenticated route without a credential", async () => {
+    for (const p of ["/api/echo/../echo/x", "/v1/../api/echo/x", "/v1/%2e%2e/api/echo/x", "/x/./../api/echo/x"]) {
+      const r = await call(s.porticoUrl, "GET", p);
+      expect({ p, status: r.status }).toEqual({ p, status: 401 });
+    }
+    const before = s.echo.seen.length;
+    await call(s.porticoUrl, "GET", "/v1/..%2Fapi/echo/x"); // encoded slash is not a separator: stays on the credence route
+    expect(s.echo.seen.length).toBe(before);
+  });
+
+  it("Credence sends a strict CSP (no unsafe-inline scripts), nosniff, DENY framing and no-store on the API", async () => {
+    const r = await call(s.credenceUrl, "GET", "/healthz");
+    const csp = r.headers.get("content-security-policy")!;
+    expect(csp).toMatch(/script-src 'self'/);
+    expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/);
+    expect(csp).toMatch(/frame-ancestors 'none'/);
+    expect(r.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(r.headers.get("x-frame-options")).toBe("DENY");
+    const me = await call(s.credenceUrl, "GET", "/v1/me", { token: owner.access });
+    expect(me.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("no CORS: Credence never grants a cross-origin read", async () => {
+    const r = await call(s.credenceUrl, "GET", "/v1/me", { token: owner.access, headers: { origin: "https://evil.example" } });
+    expect(r.headers.get("access-control-allow-origin")).toBeNull();
+  });
+});
+
 describe("route matching", () => {
   const routes = [
     { id: "root", prefix: "/" },

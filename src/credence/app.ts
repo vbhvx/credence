@@ -1,0 +1,91 @@
+import fs from "node:fs";
+import path from "node:path";
+import Fastify, { LogController, type FastifyInstance } from "fastify";
+import fastifyStatic from "@fastify/static";
+import type pg from "pg";
+import { createPool } from "../shared/db.js";
+import { installErrorHandler } from "../shared/errors.js";
+import { loggerOptions } from "../shared/logger.js";
+import { acceptOrCreateRequestId } from "../shared/request-id.js";
+import type { CredenceConfig } from "./config.js";
+import type { Ctx } from "./context.js";
+import { adminRoutes } from "./routes/admin.js";
+import { authRoutes } from "./routes/auth.js";
+import { orgRoutes } from "./routes/orgs.js";
+import { SigningKeys } from "./signing-keys.js";
+
+export interface CredenceApp {
+  app: FastifyInstance;
+  ctx: Ctx;
+  close(): Promise<void>;
+}
+
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join("; ");
+
+export async function buildCredence(cfg: CredenceConfig, opts: { pool?: pg.Pool } = {}): Promise<CredenceApp> {
+  const pool = opts.pool ?? createPool(cfg.databaseUrl, 20);
+  const keys = new SigningKeys(pool, cfg.kek, cfg.accessTtlSeconds);
+  await keys.ensureActive();
+  const ctx: Ctx = { pool, cfg, keys };
+
+  const app = Fastify({
+    logger: loggerOptions("credence"),
+    bodyLimit: 64 * 1024,
+    trustProxy: false, // client IP comes from a *signed* gateway header only (context.clientIp)
+    // INV-13: reuse a well-formed inbound id (e.g. from Portico), otherwise mint one.
+    genReqId: (req) => acceptOrCreateRequestId(req.headers["x-request-id"]),
+    logController: new LogController({ requestIdLogLabel: "requestId" }),
+  });
+  installErrorHandler(app);
+
+  app.addHook("onSend", async (req, reply, payload) => {
+    reply.header("x-request-id", String(req.id));
+    reply.header("x-content-type-options", "nosniff");
+    reply.header("referrer-policy", "no-referrer");
+    reply.header("x-frame-options", "DENY");
+    reply.header("content-security-policy", CSP);
+    if (req.url.startsWith("/v1/")) reply.header("cache-control", "no-store");
+    return payload;
+  });
+
+  app.get("/healthz", async () => {
+    await pool.query("SELECT 1");
+    return { ok: true, service: "credence" };
+  });
+
+  authRoutes(app, ctx);
+  orgRoutes(app, ctx);
+  adminRoutes(app, ctx);
+
+  // Landing page at /, console SPA at /console (both static; built by `npm run build`).
+  if (fs.existsSync(cfg.landingDir)) {
+    await app.register(fastifyStatic, { root: cfg.landingDir, prefix: "/", index: ["index.html"], wildcard: false });
+  }
+  const consoleIndex = path.join(cfg.consoleDir, "index.html");
+  if (fs.existsSync(consoleIndex)) {
+    await app.register(fastifyStatic, { root: cfg.consoleDir, prefix: "/console/", decorateReply: false, wildcard: false });
+    const html = fs.readFileSync(consoleIndex);
+    const spa = async (_req: unknown, reply: import("fastify").FastifyReply) => reply.type("text/html").send(html);
+    app.get("/console", spa);
+    app.get("/console/*", spa);
+  }
+
+  return {
+    app,
+    ctx,
+    async close() {
+      await app.close();
+      if (!opts.pool) await pool.end();
+    },
+  };
+}

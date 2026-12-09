@@ -6,3 +6,5 @@ coverage/
 .env
 *.log
 bench/results/*.tmp
+.pgdata.env
+.dev-secrets.json

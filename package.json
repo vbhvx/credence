@@ -19,7 +19,8 @@
     "dev:echo": "tsx src/upstream/server.ts",
     "bench": "tsx bench/gateway-load.ts",
     "pg:up": "bash scripts/pg-local.sh start",
-    "pg:down": "bash scripts/pg-local.sh stop"
+    "pg:down": "bash scripts/pg-local.sh stop",
+    "dev": "tsx scripts/dev.ts"
   },
   "dependencies": {
     "@fastify/static": "^11.0.0",

@@ -269,7 +269,7 @@ export function orgRoutes(app: FastifyInstance, ctx: Ctx): void {
     return withContext(ctx.pool, { userId: p.userId, orgId }, async (tx) => {
       const o = (await tx.query(`SELECT plan, api_daily_quota FROM credence.orgs WHERE id = $1`, [orgId])).rows[0];
       const counters = await tx.query(
-        `SELECT subject, period, used FROM portico.quota_counters WHERE org_id = $1 AND period >= (now() AT TIME ZONE 'UTC')::date - 6
+        `SELECT subject, period::text AS period, used FROM portico.quota_counters WHERE org_id = $1 AND period >= (now() AT TIME ZONE 'UTC')::date - 6
          ORDER BY period DESC, subject`,
         [orgId],
       );

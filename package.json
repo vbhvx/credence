@@ -9,7 +9,7 @@
     "node": ">=20.11"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && npm run build:web",
+    "build": "tsc -p tsconfig.build.json && mkdir -p dist/db/migrations && cp db/bootstrap.sql dist/db/ && cp db/migrations/*.sql dist/db/migrations/ && npm run build:web",
     "build:web": "vite build --config web/vite.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
     "test": "vitest run",
@@ -20,7 +20,9 @@
     "bench": "tsx bench/gateway-load.ts",
     "pg:up": "bash scripts/pg-local.sh start",
     "pg:down": "bash scripts/pg-local.sh stop",
-    "dev": "tsx scripts/dev.ts"
+    "dev": "tsx scripts/dev.ts",
+    "start:credence": "node dist/src/credence/server.js",
+    "start:portico": "node dist/src/portico/server.js"
   },
   "dependencies": {
     "@fastify/static": "^11.0.0",

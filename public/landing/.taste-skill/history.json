@@ -1,0 +1,20 @@
+{
+ "palettes": [
+  "stone-blueprint"
+ ],
+ "types": [
+  "funnel"
+ ],
+ "dealt": [
+  "funnel",
+  "urbanist",
+  "instrument"
+ ],
+ "moments": [
+  {
+   "id": "marquee-row",
+   "at": "2026-12-09T08:28:09.196Z",
+   "seed": "af9e6bd8"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "check": "bleed-one-side",
+  "target": "#tests ul.mo-mq__track \"alg none",
+  "reason": "The kit's marquee-row moment: its rail clips the track with overflow hidden and an edge mask; the measured box overflows but nothing shows past the wrap."
+ },
+ {
+  "check": "bleed-one-side",
+  "target": "#tests ul.mo-mq__track.mo-mq__clone",
+  "reason": "Same marquee-row clone track, clipped by the kit's own rail; nothing renders past the wrap."
+ },
+ {
+  "check": "text-only",
+  "target": "section#faq",
+  "reason": "sections.md allows one picture-less FAQ section; its neighbours (tests run, close) both carry visuals."
+ }
+]

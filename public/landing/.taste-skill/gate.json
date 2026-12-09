@@ -1,0 +1,395 @@
+{
+ "start": "2026-12-09T08:27:59.579Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 3,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-09T08:38:57.365Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T08:40:21.886Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T08:42:06.380Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "identity service and API gateway for developers",
+  "primary": "Open the console",
+  "rounds": 3,
+  "start": "2026-12-09T08:27:59.579Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "a82ed08716d26356:0581e5a2",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a82ed08716d26356",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "text-only",
+    "where": "section#faq \"Questions\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#faq \"Questions\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.group > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Portico routes from one file\"",
+    "msg": "\"Portico routes from one file\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Portico refuses revoked \")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.group > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Portico routes from one file\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#tests ul.mo-mq__track \"alg noneHS256 with the public ke\"",
+    "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#tests ul.mo-mq__track \"alg noneHS256 with the public ke\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#tests ul.mo-mq__track.mo-mq__clone \"alg noneHS256 with the public ke\"",
+    "msg": "runs from x 2572.3 out to the right viewport edge; the left side stays at 80",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#tests ul.mo-mq__track.mo-mq__clone \"alg noneHS256 with the public ke\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "overlap-text",
+    "where": "section#tests > div.wrap > div.mo-mq > button.loop-pause.mo-mq__pause",
+    "msg": "lies over the text \"replayed refresh tokens\" (ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(6)) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > div.ui-win__body > nav.ui-win__side > span.ui-win__nav:nth-of-type(8) \"# Usage\"",
+    "msg": "cut 13px at the bottom by the overflow of section.hero.hero--centred > div.wrap > div.hero-text > div.hero__window: a fragment run out through its panel's edge (and 1 more like it: \"#\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__who \"crd_9ztsd2v0hxi6\"",
+    "msg": "shortened with an ellipsis (and 4 more like it: \"crd_8zz83ba38t2g\", \"crd_mh99bidekfdy\", \"crd_42b6shgozwbd\", \"crd_k7fqa01mzx3e\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.mo-mq > div.mo-mq__rail > ul.mo-mq__track:nth-of-type(1) > li:nth-of-type(1) \"alg none\"",
+    "msg": "cut 34px at the left by the overflow of section#tests > div.wrap > div.mo-mq > div.mo-mq__rail (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(6) > span.ui-win__st \"Member\"",
+    "msg": "5 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"Member\" in #73716a on #dfdedb at 3.63:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(2) > a \"Contact\"",
+    "msg": "\"Contact\" goes to #contact, the block it already sits in",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Open the console\"",
+    "msg": "\"Open the console\" goes to /console, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Credence\"",
+    "msg": "\"Credence\" opens a section headed \"Identity and gateway for API teams\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Product\"",
+    "msg": "\"Product\" opens a section headed \"The Credence audit log\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Sessions and tokensRefresh reuse revokes\"",
+    "msg": "\"Sessions and tokensRefresh reuse revokes\" opens a section headed \"Tests behind each claim. All run against real Post\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Gateway\"",
+    "msg": "\"Gateway\" opens a section headed \"Portico checks every call. Keys, tokens, limits an\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Open the console\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-win__sub \"statements export · 5,000 a day\"",
+    "msg": "3 lines of div.ui.ui-panel fade out under its edge (\"statements export · 5,\", \"Active\", \"1h\"): drawn at a fraction of #5a5850 on #c6d3df, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Questions\" 124, \"Tests behind each claim.\" 100); 63 words a screen across the page (379 words in 6 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.ui.ui-panel > div.ui-stat__chart > div.ui-stat__axis > span:nth-of-type(1) \"0 s\"",
+    "msg": "a muted 13px line of 1 row sits 8px under the drawing (svg): it reads as a caption: \"0 s\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "loop-cycle",
+    "where": "section#audit > div.wrap > div.ui.app > div.app__pane.app__pane--open",
+    "msg": "a fragment loop of 1.0 s: under the 2.5-4 s cycle, it reads as blinking",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"open the console\"",
+    "msg": "\"open the console\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-cast",
+    "msg": "default-cast names: Ines",
+    "fix": "person names come only from the brief; a mock's names fit its locale and are not the names every model picks (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"Ines\"",
+    "exact": false
+   }
+  ],
+  "crashed": [
+   "consistency.mjs could not walk 390"
+  ],
+  "seconds": {
+   "consistency": 31,
+   "layout": 3
+  }
+ },
+ "open": [
+  {
+   "check": "copy-headings",
+   "where": "div.group > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Portico routes from one file\"",
+   "msg": "\"Portico routes from one file\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Portico refuses revoked \")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.group > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Portico routes from one file\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "text-only",
+   "where": "section#faq \"Questions\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#faq \"Questions\""
+   ],
+   "reason": "sections.md allows one picture-less FAQ section; its neighbours (tests run, close) both carry visuals."
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#tests ul.mo-mq__track \"alg noneHS256 with the public ke\"",
+   "msg": "runs from x 80 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#tests ul.mo-mq__track \"alg noneHS256 with the public ke\""
+   ],
+   "reason": "The kit's marquee-row moment: its rail clips the track with overflow hidden and an edge mask; the measured box overflows but nothing shows past the wrap."
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#tests ul.mo-mq__track.mo-mq__clone \"alg noneHS256 with the public ke\"",
+   "msg": "runs from x 2572.3 out to the right viewport edge; the left side stays at 80",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#tests ul.mo-mq__track.mo-mq__clone \"alg noneHS256 with the public ke\""
+   ],
+   "reason": "Same marquee-row clone track, clipped by the kit's own rail; nothing renders past the wrap."
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-09T08:42:06.381Z",
+ "openTold": true
+}
